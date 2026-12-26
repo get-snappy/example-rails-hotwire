@@ -7,6 +7,6 @@
     "snappy:dry-run": "RAILS_ENV=test bundle exec rails assets:precompile && get-snappy snapshot-run --dry-run --check-flaky --out .snappy-dry-run"
   },
   "devDependencies": {
-    "@get-snappy/cli": "^0.8.1"
+    "@get-snappy/cli": "^0.9.0"
   }
 }
