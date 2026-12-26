@@ -1,0 +1,9 @@
+<div class="metric-card">
+  <p class="metric-card__label"><%= label %></p>
+  <div class="metric-card__row">
+    <span class="metric-card__value"><%= value %></span>
+    <span class="metric-card__delta <%= positive ? "metric-card__delta--positive" : "metric-card__delta--negative" %>">
+      <%= delta %>
+    </span>
+  </div>
+</div>

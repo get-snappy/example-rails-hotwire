@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <h2>Visual Regression Dashboard</h2>
+  <p>Full-page Rails 8 response with Turbo Frames, Stimulus controllers, and ViewComponents.</p>
+</section>
+
+<div class="stack">
+  <%= render(AlertComponent.new(
+    kind: :success,
+    title: "All visual checks passing",
+    message: "Zero regressions detected on main across desktop and mobile viewports."
+  )) %>
+
+  <section class="metrics-grid" aria-label="Key metrics">
+    <% @metrics.each do |metric| %>
+      <%= render(MetricCardComponent.new(**metric)) %>
+    <% end %>
+  </section>
+
+  <%= turbo_frame_tag "recent_builds", data: { controller: "builds-filter" } do %>
+    <section class="card">
+      <div class="card__header">
+        <h3>Recent Builds</h3>
+        <span class="card__meta"><%= @builds.length %> tracked</span>
+      </div>
+      <ul class="build-list">
+        <% @builds.each do |build| %>
+          <li class="build-list__item">
+            <div>
+              <p class="build-list__branch"><%= build[:branch] %></p>
+              <p class="build-list__sub"><%= build[:id] %> &middot; <%= build[:snapshots] %> snapshots</p>
+            </div>
+            <span class="status status--<%= build[:status].downcase.tr(" ", "-") %>">
+              <%= build[:status] %>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>

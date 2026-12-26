@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snappy Rails 8 + Hotwire + ViewComponent Example</title>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <div class="brand">
+          <span class="brand__mark">GS</span>
+          <div>
+            <h1 class="brand__title">Get Snappy Rails</h1>
+            <p class="brand__subtitle">Rails 8 + Hotwire + ViewComponent + snappy-rails</p>
+          </div>
+        </div>
+        <span class="pill">Propshaft Assets</span>
+      </div>
+    </header>
+
+    <main class="container page-main">
+      <%= yield %>
+    </main>
+  </body>
+</html>

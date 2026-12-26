@@ -1,0 +1,4 @@
+test_command: "bundle exec rails test"
+browsers:
+  - "chrome"
+local_dist_dir: "public"
